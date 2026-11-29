@@ -1,0 +1,45 @@
+import java.util.Scanner;
+
+public class Rectangular {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int repetir;
+
+        do {
+            String cuadrante;
+            float radio_vector;
+            double angulo;
+
+            System.out.println("Ingrese las coordenadas rectangulares en x ");
+            double x = Double.parseDouble(sc.next());
+            System.out.println("Ingrese las coordenadas rectangulares en y ");
+            double y = Double.parseDouble(sc.next());
+
+            radio_vector = (float) Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
+            angulo = Math.toDegrees(Math.atan2(y, x));
+            
+
+            if (x > 0 && y > 0) {
+                cuadrante = "Uno (NORTE - ESTE)";
+            } else if (x < 0 && y > 0) {
+                cuadrante = "Dos (NORTE - OESTE)";
+            } else if (x < 0 && y < 0) {
+                cuadrante = "Tres (SUR - OESTE)";
+            } else if (x > 0 && y < 0) {
+                cuadrante = "Cuatro (SUR - ESTE)";
+            } else {
+                cuadrante = "Centro (0,0)";
+            }
+            System.out.println("Las cordenadas Geográficas son: " + String.format("%.2f", radio_vector) + " y " + String.format("%.2f", angulo));
+            System.out.println("El radio vector es: " + String.format("%.2f", radio_vector));
+            System.out.println("El ángulo es: " + String.format("%.2f", angulo) + " grados");
+            System.out.println("El punto se encuentra en el cuadrante: " + cuadrante);
+
+            System.out.println("\nDesea procesar otro grupo? (1 = Si, 0 = No):");
+            repetir = sc.nextInt();
+
+        } while (repetir == 1);
+
+        sc.close();
+    }
+}
