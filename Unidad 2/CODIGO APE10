@@ -1,0 +1,94 @@
+import java.util.Scanner;
+
+public class TIENDA {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        float CAFE = 1.50f;
+        float SANDWICH = 2.50f;
+        float JUGO_NATURAL = 2.00f;
+        float CHOCOLATE = 3.00f;
+        String nombre_cliente;
+        String nombre_producto;
+        int cantidad_producto;
+        float precio_unitario;
+        float subtotal;
+        float precio_total;         
+        float total_ventas_dia = 0;
+        int ventas_procesadas = 0;
+        int ventas_totales = 0;       
+        int otro_producto;
+        int continuar;
+        int opcion;
+
+        do {
+            precio_total = 0;
+
+            System.out.println("\nIngrese el nombre del cliente:");
+            nombre_cliente = sc.nextLine();
+
+            do {
+                nombre_producto = "Opcion invalida";
+                precio_unitario = 0;
+
+                System.out.println("\n--- MENU ---");
+                System.out.println("1. Cafe         - $" + CAFE);
+                System.out.println("2. Sandwich     - $" + SANDWICH);
+                System.out.println("3. Jugo natural - $" + JUGO_NATURAL);
+                System.out.println("4. Chocolate    - $" + CHOCOLATE);
+                System.out.println("Escoja el producto (1-4):");
+                opcion = sc.nextInt();
+
+                if (opcion == 1) {
+                    nombre_producto = "Cafe";
+                    precio_unitario = CAFE;
+                }
+                if (opcion == 2) {
+                    nombre_producto = "Sandwich";
+                    precio_unitario = SANDWICH;
+                }
+                if (opcion == 3) {
+                    nombre_producto = "Jugo natural";
+                    precio_unitario = JUGO_NATURAL;
+                }
+                if (opcion == 4) {
+                    nombre_producto = "Chocolate";
+                    precio_unitario = CHOCOLATE;
+                }
+
+                System.out.println("Ingrese la cantidad unitaria del producto:");
+                cantidad_producto = sc.nextInt();
+
+                subtotal = cantidad_producto * precio_unitario;
+                precio_total += subtotal;
+                ventas_totales += cantidad_producto;
+
+                System.out.println("Producto: " + nombre_producto + " x" + cantidad_producto
+                        + " = $" + subtotal);
+
+                System.out.println("Desea otro producto? (1 = Si, 0 = No):");
+                otro_producto = sc.nextInt();
+
+            } while (otro_producto == 1);
+
+            total_ventas_dia += precio_total;
+            ventas_procesadas++;
+
+            System.out.println("\nCliente: " + nombre_cliente);
+            System.out.println("Precio total de la venta: $" + precio_total);
+
+            System.out.println("Desea ingresar otra venta? (1 = Si, 0 = No):");
+            continuar = sc.nextInt();
+            sc.nextLine();
+
+        } while (continuar == 1);
+
+        System.out.println("\n--- TOTAL DE LAS VENTAS ---");
+        System.out.println("El total de las ventas del dia es: $" + total_ventas_dia);
+        System.out.println("El numero de ventas procesadas es: " + ventas_procesadas);
+        System.out.println("El numero total de productos vendidos es: " + ventas_totales);
+        System.out.println("Gracias por su compra");
+
+        sc.close();
+    }
+}
